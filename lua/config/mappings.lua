@@ -53,6 +53,7 @@ map("n", "n", "nzzzv")       -- center after search
 -- tabs
 map("n", "]t", "<cmd>tabnext<cr>", { desc = "next tab" })
 map("n", "[t", "<cmd>tabprev<cr>", { desc = "previous tab" })
+map("n", "<leader>tn", "<cmd>tabnew<cr>", { desc = "new tab" })
 map("n", "<leader>tc", "<cmd>tabclose<cr>", { desc = "close tab" })
 map("n", "<leader>to", "<cmd>tabonly<cr>", { desc = "only tab" })
 -- buffers
