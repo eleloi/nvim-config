@@ -1,10 +1,7 @@
 local M = {}
 
--- La clave de MiniMax puede venir de:
---   1. La variable de entorno MINIMAX_API_KEY.
---   2. El secreto que sops-nix deja descifrado en ~/.config/sops-nix/secrets.
-local function minimax_api_key()
-  local from_env = vim.env.MINIMAX_API_KEY
+local function zai_api_key()
+  local from_env = vim.env.ZAI_API_KEY
   if from_env and from_env ~= "" then
     return from_env
   end
@@ -14,7 +11,7 @@ local function minimax_api_key()
     ".config",
     "sops-nix",
     "secrets",
-    "MINIMAX_API_KEY"
+    "ZAI_API_KEY"
   )
   local ok, lines = pcall(vim.fn.readfile, path)
   if ok and lines and lines[1] and lines[1] ~= "" then
@@ -50,7 +47,7 @@ M.setup = function()
     provider = "openai_compatible",
     -- Una sola sugerencia por request: suficiente para autocompletar y barato.
     n_completions = 1,
-    -- M3.1-Flash piensa antes de responder, por eso necesita más margen.
+    -- GLM puede pensar antes de responder, por eso necesita más margen.
     request_timeout = 15,
     throttle = 2000,
     debounce = 300,
@@ -69,16 +66,21 @@ M.setup = function()
       openai_compatible = {
         -- Minuet acepta el nombre de una variable de entorno o una función que
         -- devuelva la clave, así que no hace falta exportarla globalmente.
-        api_key = minimax_api_key,
-        end_point = "https://api.minimax.io/v1/chat/completions",
-        model = "MiniMax-M3.1-Flash",
-        name = "MiniMax",
+        api_key = zai_api_key,
+        -- Endpoint del GLM Coding Plan (el de pago por uso, /api/paas/v4,
+        -- responde "Insufficient balance" aunque el plan tenga cuota).
+        end_point = "https://api.z.ai/api/coding/paas/v4/chat/completions",
+        model = "glm-5.3-flash",
+        name = "ZAI",
         stream = true,
         optional = {
           max_tokens = 1024,
           temperature = 0.2,
-          -- M3.1-Flash exige "thinking", pero sin acotarlo el razonamiento se
-          -- come todo el presupuesto y la respuesta llega vacía.
+          -- GLM razona siempre y no se puede desactivar; sin acotarlo el
+          -- razonamiento se come todo el presupuesto y la respuesta llega vacía.
+          thinking = {
+            type = "enabled",
+          },
           reasoning_effort = "low",
         },
       },
@@ -91,11 +93,11 @@ M.setup = function()
       show_on_completion_menu = true,
       auto_trigger_ignore_ft = vim.tbl_keys(ignored_fts),
       keymap = {
-        accept = "<M-;>", -- aceptar la sugerencia completa
+        accept = "<M-;>",      -- aceptar la sugerencia completa
         accept_line = "<M-l>", -- aceptar una línea
-        dismiss = "<M-c>", -- descartar la sugerencia
-        next = "<M-n>", -- siguiente sugerencia
-        prev = "<M-p>", -- sugerencia anterior
+        dismiss = "<M-c>",     -- descartar la sugerencia
+        next = "<M-n>",        -- siguiente sugerencia
+        prev = "<M-p>",        -- sugerencia anterior
       },
     },
   })
