@@ -31,6 +31,7 @@ require("plugins.tmux-navigator")
 require("plugins.ts-autotag")
 require("plugins.undotree")
 require("plugins.visual-star-search")
+require("plugins.whatsapp")
 
 require("config.autocmds")
 th.setup()
