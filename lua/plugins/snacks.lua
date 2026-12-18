@@ -1,5 +1,4 @@
 local M = {
-  aicompletion_toggle = true,
   markdown_preview_toggle = false,
   tscontext_toggle = false,
 }
@@ -103,26 +102,6 @@ M.setup = function()
     },
     toggle = { enabled = true },
   })
-
-  M.toggle_codeium = Snacks.toggle
-      .new({
-        id = "codeium",
-        name = "Codeium",
-        which_key = true,
-        notify = false,
-        get = function()
-          return M.aicompletion_toggle
-        end,
-        set = function(state)
-          if state then
-            M.aicompletion_toggle = true
-            vim.cmd("Codeium Toggle")
-          else
-            M.aicompletion_toggle = false
-            vim.cmd("Codeium Toggle")
-          end
-        end,
-      })
 
   M.toggle_completion = Snacks.toggle
       .new({

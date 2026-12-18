@@ -1,7 +1,6 @@
 local th = require("config.theme")
 local sn = require("plugins.snacks")
 local fzf = require("plugins.fzf")
-local ai = require("plugins.ai")
 
 local function map(m, k, v, opts)
   local options = { noremap = true, silent = true }
@@ -199,9 +198,6 @@ map("n", "<leader>un", ":lua Snacks.notifier.hide()<CR>", { desc = "Notification
 if sn.toggle_vertical_bar then
   sn.toggle_vertical_bar:map("<leader>ub")
 end
-if sn.toggle_codeium then
-  sn.toggle_codeium:map("<leader>uc")
-end
 if sn.toggle_completion then
   sn.toggle_completion:map("<leader>u/")
 end
@@ -220,7 +216,3 @@ end
 
 -- fugitive
 map("n", "<leader>gg", "<cmd>G<CR>", { desc = "git status" })
-
--- Autosuggestions (minuet): las teclas las define minuet en su setup
--- (virtualtext.keymap): <M-;> aceptar, <M-l> aceptar línea, <M-c> descartar,
--- <M-n>/<M-p> navegar y <A-y> completar con IA bajo demanda.

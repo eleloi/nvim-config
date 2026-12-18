@@ -1,7 +1,6 @@
 local th = require("config.theme")
 local sn = require("plugins.snacks")
 local fzf = require("plugins.fzf")
-local ai = require("plugins.ai")
 
 require("config.options")
 
@@ -11,8 +10,6 @@ vim.cmd("packadd nvim-lspconfig")
 require("plugins.wichkey")
 require("plugins.treesitter")
 require("plugins.lazydev")
--- minuet debe estar instalado antes de configurar blink (usa require("minuet")).
-ai.setup()
 require("plugins.completion")
 fzf.setup()
 require("plugins.colorizer")
